@@ -2,28 +2,72 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AIKnowsBest.Views.SignIn"
+             xmlns:views="clr-namespace:AIKnowsBest.Views"
+             x:DataType="views:SignIn"
              Title="SignIn">
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Offset="0.0" Color="PaleTurquoise"/>
-            <GradientStop Offset="0.5" Color="PaleGreen"/>
-            <GradientStop Offset="1.0" Color="PaleGoldenrod"/>
+            <GradientStop Offset="0.0" Color="Blue"/>
+            <GradientStop Offset="1" Color="DeepSkyBlue"/>
         </LinearGradientBrush>
     </ContentPage.Background>
 
     <VerticalStackLayout>
-        <Label
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center"
-            TextColor="DarkBlue"/>
 
         <Label
-            FontAttributes="Bold"
-            FontSize="25"
-            VerticalOptions="Center"
-            Text="hi"
-            TextColor="DarkCyan"/>
+            FontSize ="30"
+            Text ="Sign In"
+            TextColor ="White"
+            HorizontalOptions ="Center"/>
+
+        <Entry
+            Keyboard ="Email"
+            FontSize =" 18 "
+            Placeholder ="Email"
+            TextColor ="White"
+            ReturnType ="Go"
+            Text ="{Binding UserName} "/>
+
+        <Entry
+            BackgroundColor ="Transparent"
+            FontSize ="18"
+            IsPassword ="{Binding EntryAsPassword}"
+            Placeholder ="Password"
+            TextColor ="White"
+            VerticalOptions ="Center"
+            Text ="{Binding UserPassword}"/>
+
+        <Button
+            Margin="5,0,0,0"
+            Padding="0"
+            BackgroundColor="Transparent"
+            FontSize="24"
+            HorizontalOptions="End"
+            FontFamily="MaterialIcons"
+            Text ="{Binding PasswordIconCode}"
+            TextColor ="White"
+            VerticalOptions ="Center"
+            Clicked="TogglePasswordButton"/>
+
+        <Button
+            CornerRadius="8"
+            FontSize="15"
+            HeightRequest="50"
+            WidthRequest="300"
+            Text="Sign In"
+            BorderColor="DarkRed" 
+            BorderWidth="5"
+            BackgroundColor="DarkBlue"
+            TextColor="White"
+            IsEnabled="{Binding IsSignInButtonEnabled}"
+            Clicked="OnSignInButtonClick" />
+
+        <Label
+            FontSize =" 18 "
+            IsVisible="{Binding SignInMessageVisible}"
+            TextColor="{Binding SignInMessageColor}"
+            HorizontalOptions ="Center"
+            Text ="{ Binding LoginMessage }"/>
 
     </VerticalStackLayout>
 </ContentPage>
