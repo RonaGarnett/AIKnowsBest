@@ -1,12 +1,163 @@
-﻿using System;
+﻿using AIKnowsBest.Helpers;
+using AIKnowsBest.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace AIKnowsBest.ViewModels
 {
-    class SignUpViewModel
+    internal class SignUpViewModel : ViewModelBase
     {
+        private string _userName;
+        private string _email;
+        private string _password;
+        private string _mobile;
+        private bool _entryAsPassword;
+        private string _passwordIconCode;
+        private DBMokup _db;
+        private string _message;
+        private bool _messageVisibility;
+
+        public string UserName
+        {
+            get => _userName;
+            set
+            {
+                if (_userName != value)
+                {
+                    _userName = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public string UserEmail
+        {
+
+            get => _email;
+            set
+            {
+                if (_email != value)
+                {
+                    _email = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public string UserPassword
+        {
+
+            get => _password;
+            set
+            {
+                if (_password != value)
+                {
+                    _password = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public string Mobile
+        {
+
+            get => _mobile;
+            set
+            {
+                if (_mobile != value)
+                {
+                    _mobile = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public bool EntryAsPassword
+        {
+            get => _entryAsPassword;
+            set
+            {
+                if (_entryAsPassword != value)
+                {
+                    _entryAsPassword = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public string PasswordIconCode
+        {
+
+            get => _passwordIconCode;
+            set
+            {
+                if (_passwordIconCode != value)
+                {
+                    _passwordIconCode = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string Message
+        {
+                get => _message;
+                set
+                {
+                    if (_message != value)
+                    {
+                        _message = value;
+                        OnPropertyChanged();
+                    }
+            }
+        }
+
+        public bool MessageVisible
+        {
+            get => _messageVisibility;
+            set
+            {
+                if (_messageVisibility != value)
+                {
+                    _messageVisibility = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public ICommand? ShowPasswordCommand { get; }
+        public ICommand? SignUpCommand { get; }
+
+        private void TogglePasswordButton()
+        {
+            if (EntryAsPassword)
+                PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
+            else
+                PasswordIconCode = FontHelper.OPEN_EYE_ICON;
+            EntryAsPassword = !EntryAsPassword;
+
+        }
+
+        private void OnSignUpButtonClick()
+        {
+            if (_db.IsExist(UserName, UserPassword))
+            {
+                Message = "Already taken";
+            }
+            else
+            {
+                Message = "Success";
+            }
+
+            MessageVisible = true;
+        }
+
+        public SignUpViewModel()
+        {
+            _entryAsPassword = true;
+            _passwordIconCode = FontHelper.OPEN_EYE_ICON;
+            ShowPasswordCommand = new Command(TogglePasswordButton);
+            SignUpCommand = new Command(OnSignUpButtonClick);
+            _db = new DBMokup();
+        }
     }
 }

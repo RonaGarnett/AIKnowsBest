@@ -17,9 +17,7 @@ namespace AIKnowsBest
                     fonts.AddFont("MaterialSymbols1.ttf", "MaterialSymbolsFont");
                 });
 
-#if DEBUG
     		builder.Logging.AddDebug();
-#endif
 
             return builder.Build();
         }

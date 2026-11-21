@@ -1,0 +1,163 @@
+﻿using AIKnowsBest.Helpers;
+using AIKnowsBest.Services;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Input;
+
+namespace AIKnowsBest.ViewModels
+{
+    public class SignInViewModel : ViewModelBase
+    {
+        private string _userName;
+        private string _password;
+        private string _loginMessage;
+        private bool _signInMessageVisible;
+        private Color _signInMessageColor;
+        private bool _entryAsPassword;
+        private string _passwordIconCode;
+        private DBMokup _db;
+
+        public bool EntryAsPassword
+        {
+            get { return _entryAsPassword; }
+            set
+            {
+                _entryAsPassword = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public string PasswordIconCode
+        {
+            get { return _passwordIconCode; }
+            set
+            {
+                _passwordIconCode = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public string UserName
+        {
+            get { return _userName; }
+            set
+            {
+                if (value != _userName)
+                {
+                    _userName = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsSignInButtonEnabled));
+                }
+            }
+        }
+        public string UserPassword
+        {
+            get { return _password; }
+            set
+            {
+                if (value != _password)
+                {
+                    _password = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsSignInButtonEnabled));
+                }
+            }
+        }
+
+        public string LoginMessage
+        {
+            get => _loginMessage;
+            set
+            {
+                if (_loginMessage != value)
+                {
+                    _loginMessage = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool SignInMessageVisible
+        {
+            get => _signInMessageVisible;
+            set
+            {
+
+                if (value != _signInMessageVisible)
+                {
+                    _signInMessageVisible = value;
+                    OnPropertyChanged();
+                }
+
+            }
+        }
+
+        public Color SignInMessageColor
+        {
+            get => _signInMessageColor;
+            set
+            {
+
+                if (value != _signInMessageColor)
+                {
+                    _signInMessageColor = value;
+                    OnPropertyChanged();
+                }
+
+            }
+        }
+
+        public bool IsSignInButtonEnabled
+        {
+            get => !(string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(UserPassword));
+        }
+
+        public ICommand ShowPasswordCommand { get; set; }
+
+        public ICommand SignInCommand { get; set; }
+
+        private void OnSignInButtonClick()
+        {
+            if (_db.IsExist(UserName, UserPassword))
+            {
+                LoginMessage = AppMessages.SignInMessageSuccess;
+                SignInMessageColor = Colors.Green;
+                //Navigate to MainPage
+            }
+            else
+            {
+                LoginMessage = AppMessages.SignInMessageFail;
+                SignInMessageColor = Colors.Red;
+            }
+
+            SignInMessageVisible = true;
+        }
+
+        private void TogglePassordButtonClicked()
+        {
+            //var btn = sender as Button;
+            //var btn = (Button)sender;
+            //btn.Text = "new text";
+
+
+            if (EntryAsPassword)
+                PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
+            else
+                PasswordIconCode = FontHelper.OPEN_EYE_ICON;
+            EntryAsPassword = !EntryAsPassword;
+        }
+
+        public SignInViewModel()
+        {
+            _entryAsPassword = true;
+            _passwordIconCode = FontHelper.OPEN_EYE_ICON;
+            _db = new DBMokup();
+
+            ShowPasswordCommand = new Command(TogglePassordButtonClicked); 
+            SignInCommand = new Command(OnSignInButtonClick);
+        }
+    }
+}

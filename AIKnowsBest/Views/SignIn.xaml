@@ -45,9 +45,9 @@
             HorizontalOptions="End"
             FontFamily="MaterialIcons"
             Text ="{Binding PasswordIconCode}"
-            TextColor ="White"
+            TextColor ="Black"
             VerticalOptions ="Center"
-            Clicked="TogglePasswordButton"/>
+            Command="{Binding ShowPasswordCommand}" />
 
         <Button
             CornerRadius="8"
@@ -60,14 +60,14 @@
             BackgroundColor="DarkBlue"
             TextColor="White"
             IsEnabled="{Binding IsSignInButtonEnabled}"
-            Clicked="OnSignInButtonClick" />
+            Command="{Binding SignInCommand}" />
 
         <Label
             FontSize =" 18 "
             IsVisible="{Binding SignInMessageVisible}"
             TextColor="{Binding SignInMessageColor}"
             HorizontalOptions ="Center"
-            Text ="{ Binding LoginMessage }"/>
+            Text ="{Binding LoginMessage}"/>
 
     </VerticalStackLayout>
 </ContentPage>
