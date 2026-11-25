@@ -69,6 +69,19 @@
             HorizontalOptions ="Center"
             Text ="{Binding LoginMessage}"/>
 
+        <Label
+            Margin="14,0,0,0"
+            VerticalTextAlignment="Center"
+            TextColor="White"
+            Text="Already have an account?"
+            FontSize="16" />
+
+        <Button
+        BackgroundColor="Transparent"
+        FontSize="16"
+        TextColor="BlueViolet"
+        Text="SignIn"/>
+
     </VerticalStackLayout>
 </ContentPage>
     

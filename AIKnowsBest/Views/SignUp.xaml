@@ -83,16 +83,16 @@
                         Text="{Binding UserPassword}"/>
                     
                     <Button
-                        Margin="5,0,0,0"
+                       Margin="5,0,0,0"
                         Padding="0"
                         BackgroundColor="Transparent"
                         FontSize="24"
                         HorizontalOptions="End"
-                        TextColor="White"
-                        VerticalOptions="Center"
                         FontFamily="MaterialIcons"
-                        Text="{Binding PasswordIconCode}"
-                        Command="{Binding ShowPasswordCommand}"/>
+                        Text ="{Binding PasswordIconCode}"
+                        TextColor ="Black"
+                        VerticalOptions ="Center"
+                        Command="{Binding ShowPasswordCommand}" />
                 </Grid>
             </Border>
 

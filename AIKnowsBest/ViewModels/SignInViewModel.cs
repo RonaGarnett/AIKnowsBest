@@ -136,7 +136,7 @@ namespace AIKnowsBest.ViewModels
             SignInMessageVisible = true;
         }
 
-        private void TogglePassordButtonClicked()
+        private void TogglePasswordButtonClicked()
         {
             //var btn = sender as Button;
             //var btn = (Button)sender;
@@ -156,7 +156,7 @@ namespace AIKnowsBest.ViewModels
             _passwordIconCode = FontHelper.OPEN_EYE_ICON;
             _db = new DBMokup();
 
-            ShowPasswordCommand = new Command(TogglePassordButtonClicked); 
+            ShowPasswordCommand = new Command(TogglePasswordButtonClicked); 
             SignInCommand = new Command(OnSignInButtonClick);
         }
     }
