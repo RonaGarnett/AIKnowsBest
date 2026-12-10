@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:views="clr-namespace:AIKnowsBest.Views"
-             x:DataType="views:SignUp"
+             xmlns:vm="clr-namespace:AIKnowsBest.ViewModels"
+             x:DataType="vm:SignUpViewModel"
              x:Class="AIKnowsBest.Views.SignUp"
              Title="SignUp">
 
@@ -17,15 +17,39 @@
         RowDefinitions="*,4*,*"
         ColumnDefinitions="*,8*,*">
 
-        <HorizontalStackLayout
+        <VerticalStackLayout
             Grid.Column="1"
             HorizontalOptions="Center"
-            VerticalOptions="Center">
+            VerticalOptions="Center"
+            Spacing="8">
+
+            <Border
+                Background="Transparent"
+                WidthRequest="120"
+                HeightRequest="120"
+                HorizontalOptions="Center"
+                StrokeThickness="5"
+                Stroke="{AppThemeBinding Light={DynamicResource Gray900},
+                                         Dark={DynamicResource Gray200}}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="60" />
+                </Border.StrokeShape>
+
+                <ImageButton
+                    Source="{Binding UserImageSource}"
+                    Aspect="AspectFill"
+                    BackgroundColor="Transparent"
+                    WidthRequest="100"
+                    HeightRequest="100"
+                    Clicked="GetImage"/>
+            </Border>
+
             <Label
                 TextColor="White"
                 Text="Create Account"
-                FontSize="24" />
-        </HorizontalStackLayout>
+                FontSize="24"
+                HorizontalOptions="Center" />
+        </VerticalStackLayout>
 
         <VerticalStackLayout
             Grid.Row="1"
@@ -74,24 +98,27 @@
                     
                     <Entry
                         x:Name="PasswordEntry"
-                        IsPassword="True"
+                        IsPassword="{Binding EntryAsPassword}"
                         BackgroundColor="Transparent"
                         FontSize="18"
                         Placeholder="Password"
                         TextColor="Wheat"
                         VerticalOptions="Center"
                         Text="{Binding UserPassword}"/>
-                    
+
                     <Button
-                       Margin="5,0,0,0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
                         Padding="0"
                         BackgroundColor="Transparent"
+                        FontFamily="MaterialIcons"
                         FontSize="24"
                         HorizontalOptions="End"
-                        FontFamily="MaterialIcons"
-                        Text ="{Binding PasswordIconCode}"
-                        TextColor ="Black"
-                        VerticalOptions ="Center"
+                        WidthRequest="50"
+                        HeightRequest="40"
+                        Text="{Binding PasswordIconCode}"
+                        TextColor="White"
+                        VerticalOptions="Center"
                         Command="{Binding ShowPasswordCommand}" />
                 </Grid>
             </Border>
@@ -118,6 +145,13 @@
                 Text="Sign Up"
                 TextColor="White"
                 Command="{Binding SignUpCommand}"/>
+
+            <Label
+                FontSize="18"
+                IsVisible="{Binding MessageVisible}"
+                HorizontalOptions="Center"
+                TextColor="White"
+                Text="{Binding Message}"/>
 
             <HorizontalStackLayout
                 HorizontalOptions="Center"

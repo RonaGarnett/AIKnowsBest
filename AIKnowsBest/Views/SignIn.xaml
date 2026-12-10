@@ -2,8 +2,8 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AIKnowsBest.Views.SignIn"
-             xmlns:views="clr-namespace:AIKnowsBest.Views"
-             x:DataType="views:SignIn"
+             xmlns:vm="clr-namespace:AIKnowsBest.ViewModels"
+             x:DataType="vm:SignInViewModel"
              Title="SignIn">
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -13,6 +13,28 @@
     </ContentPage.Background>
 
     <VerticalStackLayout>
+
+        <Border
+            Margin="0,20,0,10"
+            Background="Transparent"
+            WidthRequest="120"
+            HeightRequest="120"
+            HorizontalOptions="Center"
+            StrokeThickness="5"
+            Stroke="{AppThemeBinding Light={DynamicResource Gray900},
+                                     Dark={DynamicResource Gray200}}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="60" />
+            </Border.StrokeShape>
+
+            <ImageButton
+                Source="{Binding UserImageSource}"
+                Aspect="AspectFill"
+                BackgroundColor="Transparent"
+                WidthRequest="100"
+                HeightRequest="100"
+                Clicked="GetImage"/>
+        </Border>
 
         <Label
             FontSize ="30"
@@ -45,7 +67,7 @@
             HorizontalOptions="End"
             FontFamily="MaterialIcons"
             Text ="{Binding PasswordIconCode}"
-            TextColor ="Black"
+            TextColor ="White"
             VerticalOptions ="Center"
             Command="{Binding ShowPasswordCommand}" />
 

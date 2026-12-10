@@ -9,7 +9,7 @@ using System.Windows.Input;
 
 namespace AIKnowsBest.ViewModels
 {
-    internal class SignUpViewModel : ViewModelBase
+    public class SignUpViewModel : ViewModelBase
     {
         private string _userName;
         private string _email;
@@ -20,6 +20,7 @@ namespace AIKnowsBest.ViewModels
         private DBMokup _db;
         private string _message;
         private bool _messageVisibility;
+        private string? _userImageBase64;
 
         public string UserName
         {
@@ -124,6 +125,24 @@ namespace AIKnowsBest.ViewModels
             }
         }
 
+        public string? UserImageBase64
+        {
+            get => _userImageBase64;
+            set
+            {
+                if (_userImageBase64 != value)
+                {
+                    _userImageBase64 = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(UserImageSource));
+                }
+            }
+        }
+
+        public ImageSource? UserImageSource =>
+            string.IsNullOrEmpty(_userImageBase64) ? null :
+            ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(_userImageBase64)));
+
         public ICommand? ShowPasswordCommand { get; }
         public ICommand? SignUpCommand { get; }
 
@@ -139,7 +158,7 @@ namespace AIKnowsBest.ViewModels
 
         private void OnSignUpButtonClick()
         {
-            if (_db.IsExist(UserName, UserPassword))
+            if (_db.IsExist(UserEmail, UserPassword))
             {
                 Message = "Already taken";
             }
@@ -158,6 +177,10 @@ namespace AIKnowsBest.ViewModels
             ShowPasswordCommand = new Command(TogglePasswordButton);
             SignUpCommand = new Command(OnSignUpButtonClick);
             _db = new DBMokup();
+
+            var saved = PhotoHelper.LoadAvatar();
+            if (!string.IsNullOrEmpty(saved))
+                UserImageBase64 = saved;
         }
     }
 }

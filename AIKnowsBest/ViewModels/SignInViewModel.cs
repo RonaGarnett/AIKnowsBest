@@ -18,6 +18,7 @@ namespace AIKnowsBest.ViewModels
         private Color _signInMessageColor;
         private bool _entryAsPassword;
         private string _passwordIconCode;
+        private string? _userImageBase64;
         private DBMokup _db;
 
         public bool EntryAsPassword
@@ -115,6 +116,24 @@ namespace AIKnowsBest.ViewModels
             get => !(string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(UserPassword));
         }
 
+        public string? UserImageBase64
+        {
+            get => _userImageBase64;
+            set
+            {
+                if (_userImageBase64 != value)
+                {
+                    _userImageBase64 = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(UserImageSource));
+                }
+            }
+        }
+
+        public ImageSource? UserImageSource =>
+            string.IsNullOrEmpty(_userImageBase64) ? null :
+            ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(_userImageBase64)));
+
         public ICommand ShowPasswordCommand { get; set; }
 
         public ICommand SignInCommand { get; set; }
@@ -156,8 +175,12 @@ namespace AIKnowsBest.ViewModels
             _passwordIconCode = FontHelper.OPEN_EYE_ICON;
             _db = new DBMokup();
 
-            ShowPasswordCommand = new Command(TogglePasswordButtonClicked); 
+            ShowPasswordCommand = new Command(TogglePasswordButtonClicked);
             SignInCommand = new Command(OnSignInButtonClick);
+
+            var saved = PhotoHelper.LoadAvatar();
+            if (!string.IsNullOrEmpty(saved))
+                UserImageBase64 = saved;
         }
     }
 }

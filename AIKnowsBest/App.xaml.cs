@@ -11,7 +11,7 @@ namespace AIKnowsBest
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new Picture());
+            return new Window(new SignUp());
         }
     }
 }
