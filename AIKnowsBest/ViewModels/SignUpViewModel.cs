@@ -1,4 +1,5 @@
 ﻿using AIKnowsBest.Helpers;
+using AIKnowsBest.Models;
 using AIKnowsBest.Services;
 using AIKnowsBest.Views;
 using System;
@@ -22,7 +23,7 @@ namespace AIKnowsBest.ViewModels
         private string _message;
         private bool _messageVisibility;
         private string? _userImageBase64;
-
+        private AppUser _user;
         private readonly INavigation _navigation;
         public ICommand GoToSignInCommand { get; }
 
@@ -168,7 +169,20 @@ namespace AIKnowsBest.ViewModels
             }
             else
             {
-                Message = "Success";
+                _user = new AppUser
+                {
+                    UserName = this.UserName,
+                    UserEmail = this.UserEmail,
+                    UserPassword = this.UserPassword,
+                    UserMobile = this.Mobile
+                };
+
+                //Insert the new user into the database
+                _db!.Insert(_user);
+                //Update the CurrentUser in the App class with the newly created user
+                (App.Current as App)!.CurrentUser = _user;
+                //Go to main page after successful registration
+                Application.Current.Windows[0].Page = new AppShell();
             }
 
             MessageVisible = true;
@@ -196,6 +210,15 @@ namespace AIKnowsBest.ViewModels
                 UserImageBase64 = saved;
 
             GoToSignInCommand = new Command(NavigateToSignIn);
+
+            /*if ((App.Current as App)!.IsDebugMode == true)
+            {
+                FirstName = "Amigo";
+                LastName = "Cartel";
+                UserEmail = "amigo.cartel@example.com";
+                UserPassword = " 123456 ";
+                UserMobile = " 0527766545 ";
+            }*/
         }
 
     }

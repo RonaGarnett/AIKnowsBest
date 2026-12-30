@@ -149,11 +149,12 @@ namespace AIKnowsBest.ViewModels
                 LoginMessage = AppMessages.EmptyFields;
                 SignInMessageColor = Colors.Red;
             }
-            else if (_db.IsExist(UserName, UserPassword))
+            else if ((_db.IsExist(UserName, UserPassword)))
             {
-                LoginMessage = AppMessages.SignInMessageSuccess;
-                SignInMessageColor = Colors.Green;
-                //Navigate to MainPage
+                //Update CurrentUser
+                (App.Current as App)!.CurrentUser = _db.GetUser(UserName);
+                //Move to MainPage
+                Application.Current.Windows[0].Page = new AppShell();
             }
             else
             {
@@ -200,6 +201,12 @@ namespace AIKnowsBest.ViewModels
                 UserImageBase64 = saved;
 
             GoToSignUpCommand = new Command(NavigateToSignUp);
+
+            //if ((App.Current as App)?.IsDebugMode == true)
+            //{
+            //    UserName = "admin@mail.com";
+            //    UserPassword = " 123456";
+            //}
         }
     }
 }

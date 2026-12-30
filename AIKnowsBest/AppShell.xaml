@@ -3,12 +3,27 @@
     x:Class="AIKnowsBest.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:AIKnowsBest"
-    Title="AIKnowsBest">
+    xmlns:local="clr-namespace:AIKnowsBest">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <FlyoutItem Title="Home" Icon="home.png">
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="First Page" Icon="clear_day.png">
+        <ShellContent
+            Title="First Page"
+            ContentTemplate="{DataTemplate local:FirstPage}"
+            Route="FirstPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Second Page" Icon="garden.png">
+        <ShellContent
+            Title="Second Page"
+            ContentTemplate="{DataTemplate local:SecondPage}"
+            Route="SecondPage" />
+    </FlyoutItem>
 
 </Shell>
