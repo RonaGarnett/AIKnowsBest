@@ -11,7 +11,8 @@ namespace AIKnowsBest
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new SignUp());
+            var navPage = new NavigationPage(new SignIn());
+            return new Window(navPage);
         }
     }
 }

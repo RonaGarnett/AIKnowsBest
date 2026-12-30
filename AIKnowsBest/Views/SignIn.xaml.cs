@@ -8,7 +8,7 @@ public partial class SignIn : ContentPage
     public SignIn()
     {
         InitializeComponent();
-        BindingContext = new SignInViewModel();
+        BindingContext = new SignInViewModel(this.Navigation);
     }
 
     private async void GetImage(object sender, EventArgs e)

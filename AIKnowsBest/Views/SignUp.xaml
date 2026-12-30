@@ -168,7 +168,8 @@
                     BackgroundColor="Transparent"
                     FontSize="16"
                     TextColor="BlueViolet"
-                    Text="SignIn"/>
+                    Text="SignIn"
+                    Command="{Binding GoToSignInCommand}"/>
             </HorizontalStackLayout>
 
         </VerticalStackLayout>

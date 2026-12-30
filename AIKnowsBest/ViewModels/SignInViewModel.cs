@@ -1,5 +1,6 @@
 ﻿using AIKnowsBest.Helpers;
 using AIKnowsBest.Services;
+using AIKnowsBest.Views;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,6 +21,9 @@ namespace AIKnowsBest.ViewModels
         private string _passwordIconCode;
         private string? _userImageBase64;
         private DBMokup _db;
+
+        private readonly INavigation _navigation;
+        public ICommand GoToSignUpCommand { get; }
 
         public bool EntryAsPassword
         {
@@ -140,7 +144,12 @@ namespace AIKnowsBest.ViewModels
 
         private void OnSignInButtonClick()
         {
-            if (_db.IsExist(UserName, UserPassword))
+            if (string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(UserPassword))
+            {
+                LoginMessage = AppMessages.EmptyFields;
+                SignInMessageColor = Colors.Red;
+            }
+            else if (_db.IsExist(UserName, UserPassword))
             {
                 LoginMessage = AppMessages.SignInMessageSuccess;
                 SignInMessageColor = Colors.Green;
@@ -161,7 +170,6 @@ namespace AIKnowsBest.ViewModels
             //var btn = (Button)sender;
             //btn.Text = "new text";
 
-
             if (EntryAsPassword)
                 PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
             else
@@ -169,8 +177,17 @@ namespace AIKnowsBest.ViewModels
             EntryAsPassword = !EntryAsPassword;
         }
 
-        public SignInViewModel()
+        private async void NavigateToSignUp()
         {
+            if (_navigation != null)
+            {
+                await _navigation.PushAsync(new SignUp());
+            }
+        }
+
+        public SignInViewModel(INavigation navigation)
+        {
+            _navigation = navigation;
             _entryAsPassword = true;
             _passwordIconCode = FontHelper.OPEN_EYE_ICON;
             _db = new DBMokup();
@@ -181,6 +198,8 @@ namespace AIKnowsBest.ViewModels
             var saved = PhotoHelper.LoadAvatar();
             if (!string.IsNullOrEmpty(saved))
                 UserImageBase64 = saved;
+
+            GoToSignUpCommand = new Command(NavigateToSignUp);
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using AIKnowsBest.Helpers;
 using AIKnowsBest.Services;
+using AIKnowsBest.Views;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,6 +22,9 @@ namespace AIKnowsBest.ViewModels
         private string _message;
         private bool _messageVisibility;
         private string? _userImageBase64;
+
+        private readonly INavigation _navigation;
+        public ICommand GoToSignInCommand { get; }
 
         public string UserName
         {
@@ -170,8 +174,17 @@ namespace AIKnowsBest.ViewModels
             MessageVisible = true;
         }
 
-        public SignUpViewModel()
+        private async void NavigateToSignIn()
         {
+            if (_navigation != null)
+            {
+                await _navigation.PopAsync();
+            }
+        }
+
+        public SignUpViewModel(INavigation navigation)
+        {
+            _navigation = navigation;
             _entryAsPassword = true;
             _passwordIconCode = FontHelper.OPEN_EYE_ICON;
             ShowPasswordCommand = new Command(TogglePasswordButton);
@@ -181,6 +194,9 @@ namespace AIKnowsBest.ViewModels
             var saved = PhotoHelper.LoadAvatar();
             if (!string.IsNullOrEmpty(saved))
                 UserImageBase64 = saved;
+
+            GoToSignInCommand = new Command(NavigateToSignIn);
         }
+
     }
 }
